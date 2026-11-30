@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:_1var.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="500">
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="MainWindow" Height="420" Width="400">
 
     <Window.DataContext>
         <vm:MainViewModel />
@@ -13,17 +14,32 @@
 
     <StackPanel Margin="20">
         <TextBlock Text="Сумма (USD):" />
-        <TextBox Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"
-                 Margin="0,4,0,12"/>
+        <TextBox Text="{Binding AmountText}" Margin="0,4,0,12"/>
+
         <TextBlock Text="Курс (₽ за 1 USD):" />
-        <TextBox Text="{Binding RateText, UpdateSourceTrigger=PropertyChanged}"
-                 Margin="0,4,0,12"/>
+        <TextBox Text="{Binding RateText}" Margin="0,4,0,12"/>
+
         <TextBlock Text="Комиссия (%):" />
-        <TextBox Text="{Binding FeeText, UpdateSourceTrigger=PropertyChanged}"
-                 Margin="0,4,0,12"/>
+        <TextBox Text="{Binding FeeText}" Margin="0,4,0,12"/>
+
         <TextBlock Text="{Binding FeeAmountText}" />
+
         <TextBlock FontWeight="SemiBold" FontSize="16"
-                   Text="{Binding TotalText}" />
+                   Text="{Binding TotalText}" Margin="0,0,0,15"/>
+
+        <!-- Блок кнопок -->
+        <Grid Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Command="{Binding CalculateCommand}" Content="Рассчитать" Margin="3"/>
+            <Button Grid.Column="1" Command="{Binding ResetCommand}" Content="Сбросить" Margin="3"/>
+            <Button Grid.Column="2" Command="{Binding CopyCommand}" Content="Скопировать" Margin="3"/>
+        </Grid>
+
         <TextBlock Foreground="Red"
                    HorizontalAlignment="Center" Margin="5"
                    Text="{Binding ErrorText}" />

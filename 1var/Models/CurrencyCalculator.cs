@@ -5,6 +5,7 @@
         public const decimal DefaultAmount = 100m;
         public const decimal DefaultRate = 90m;
         public const decimal DefaultFee = 2m;
+        public const decimal PercentDivisor = 100m;
 
         public bool TryCalculate(
             string amountText, string rateText, string feeText,
@@ -24,7 +25,7 @@
             { error = "Комиссия >= 0"; return false; }
 
             var gross = amount * rate;
-            feeAmount = gross * fee / 100m;
+            feeAmount = gross * fee / PercentDivisor;
             total = gross - feeAmount;
             return true;
         }

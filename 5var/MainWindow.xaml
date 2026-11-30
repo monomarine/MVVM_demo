@@ -1,22 +1,25 @@
-﻿<Window x:Class="_5var.MainWindow"
+﻿<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_5var"
+        xmlns:vm="clr-namespace:_5var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
-     <StackPanel Margin="20">
+    <Window.DataContext>
+        <vm:TipCalculatorViewModel />
+    </Window.DataContext>
+    <StackPanel Margin="20">
         <TextBlock Text="Сумма счёта:" />
-        <TextBox Name="BillTextBox" Text="1500" Margin="0,4,0,12" />
+        <TextBox Text="{Binding BillText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Чаевые (%):" />
-        <TextBox Name="TipTextBox" Text="10" Margin="0,4,0,12" />
+        <TextBox Text="{Binding TipPercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Человек за столом:" />
-        <TextBox Name="PeopleTextBox" Text="2" Margin="0,4,0,12" />
-        <TextBlock Name="TipAmountTextBlock" Text="Чаевые: 0,00" />
-        <TextBlock Name="PerPersonTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="С каждого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding PeopleCountText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBlock Text="{Binding TipAmountText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+           Text="{Binding PerPersonText}" />
+        <TextBlock Text="{Binding ErrorText}" Foreground="Red"
+           HorizontalAlignment="Center" Margin="5" />
     </StackPanel>
 </Window>

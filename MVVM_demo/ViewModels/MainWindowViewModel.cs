@@ -13,15 +13,15 @@ namespace MVVM_demo.ViewModels
         private decimal _price = 5000m;
         private decimal _persent = 10m;
         private bool _isNDS = true;
-        private decimal _toalPrice = 0m;
+        private decimal _totalPrice = 0m;
 
         //результат будет меняться только командой
         public decimal TotalPrice 
         {
-            get => _toalPrice;
+            get => _totalPrice;
             set
             {
-                SetProperty(ref _toalPrice, value);
+                SetProperty(ref _totalPrice, value);
                 CopyCommand.RaiseCanExecuteChanged();
             }
         } 

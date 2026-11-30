@@ -4,19 +4,34 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_5var"
+        xmlns:vm="clr-namespace:_5var.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="400">
-     <StackPanel Margin="20">
+        Title="MainWindow" Height="380" Width="400">
+    <Window.DataContext>
+        <vm:TipViewModel />
+    </Window.DataContext>
+
+    <StackPanel Margin="20">
         <TextBlock Text="Сумма счёта:" />
-        <TextBox Name="BillTextBox" Text="1500" Margin="0,4,0,12" />
+        <TextBox Text="{Binding BillText}" Margin="0,4,0,12" />
+
         <TextBlock Text="Чаевые (%):" />
-        <TextBox Name="TipTextBox" Text="10" Margin="0,4,0,12" />
+        <TextBox Text="{Binding TipText}" Margin="0,4,0,12" />
+
         <TextBlock Text="Человек за столом:" />
-        <TextBox Name="PeopleTextBox" Text="2" Margin="0,4,0,12" />
-        <TextBlock Name="TipAmountTextBlock" Text="Чаевые: 0,00" />
-        <TextBlock Name="PerPersonTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="С каждого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding PeopleText}" Margin="0,4,0,12" />
+
+        <TextBlock Text="{Binding TipAmount, StringFormat='Чаевые: {0:N2}'}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding PerPersonTotal, StringFormat='С каждого: {0:N2}'}" />
+        <TextBlock Foreground="Red"
+                   HorizontalAlignment="Center" Margin="5"
+                   Text="{Binding ErrorText}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="Рассчитать" Command="{Binding CalculateCommand}" Width="100" Margin="5"/>
+            <Button Content="Сбросить" Command="{Binding ResetCommand}" Width="100" Margin="5"/>
+            <Button Content="Скопировать" Command="{Binding CopyCommand}" Width="100" Margin="5"/>
+        </StackPanel>
     </StackPanel>
 </Window>

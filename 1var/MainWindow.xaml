@@ -1,23 +1,27 @@
-﻿<Window x:Class="_1var.MainWindow"
+<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_1var"
+        xmlns:vm="clr-namespace:_1var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="500">
 
+    <Window.DataContext>
+        <vm:CurrencyViewModel/>
+    </Window.DataContext>
+
     <StackPanel Margin="20">
         <TextBlock Text="Сумма (USD):" />
-        <TextBox Name="AmountTextBox" Text="100" Margin="0,4,0,12"/>
+        <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
         <TextBlock Text="Курс (₽ за 1 USD):" />
-        <TextBox Name="RateTextBox" Text="90" Margin="0,4,0,12"/>
+        <TextBox Text="{Binding Rate, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
         <TextBlock Text="Комиссия (%):" />
-        <TextBox Name="FeeTextBox" Text="2" Margin="0,4,0,12"/>
-        <TextBlock Name="FeeAmountTextBlock" Text="Комиссия: 0,00 ₽" />
-        <TextBlock Name="TotalTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Итого: 0,00 ₽" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
+        <TextBox Text="{Binding Fee, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+        <TextBlock Text="{Binding FeeAmountText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding TotalText}" />
+        <TextBlock Text="{Binding Error}" Foreground="Red"
                    HorizontalAlignment="Center" Margin="5" />
     </StackPanel>
 </Window>

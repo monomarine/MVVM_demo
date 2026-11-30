@@ -1,3 +1,5 @@
+using System.Windows;
+using _3var.Commands;
 using _3var.Models;
 
 namespace _3var.ViewModels
@@ -11,29 +13,34 @@ namespace _3var.ViewModels
         private string _ndflAmountText = "НДФЛ: 0,00";
         private string _netText = "На руки: 0,00";
         private string _errorText = "";
+        private decimal _netAmount = 0m;
 
         public MainWindowViewModel()
         {
-            Recalculate();
+            CalculateCommand = new RelayCommand(Calculate);
+            ResetCommand = new RelayCommand(Reset);
+            CopyCommand = new RelayCommand(Copy, () => NetAmount > 0);
         }
 
         public string GrossText
         {
             get => _grossText;
-            set
-            {
-                if (SetProperty(ref _grossText, value))
-                    Recalculate();
-            }
+            set => SetProperty(ref _grossText, value);
         }
 
         public string NdflText
         {
             get => _ndflText;
-            set
+            set => SetProperty(ref _ndflText, value);
+        }
+
+        public decimal NetAmount
+        {
+            get => _netAmount;
+            private set
             {
-                if (SetProperty(ref _ndflText, value))
-                    Recalculate();
+                if (SetProperty(ref _netAmount, value))
+                    CopyCommand.RaiseCanExecuteChanged();
             }
         }
 
@@ -55,19 +62,25 @@ namespace _3var.ViewModels
             private set => SetProperty(ref _errorText, value);
         }
 
-        private void Recalculate()
+        internal RelayCommand CalculateCommand { get; }
+        internal RelayCommand ResetCommand { get; }
+        internal RelayCommand CopyCommand { get; }
+
+        private void Calculate()
         {
             ErrorText = "";
 
             if (!decimal.TryParse(GrossText, out var gross) || gross < 0)
             {
                 ErrorText = "Оклад >= 0";
+                NetAmount = 0m;
                 return;
             }
 
             if (!decimal.TryParse(NdflText, out var ndfl) || ndfl < SalaryCalculator.MinNdfl || ndfl > SalaryCalculator.MaxNdfl)
             {
                 ErrorText = "НДФЛ 0..100";
+                NetAmount = 0m;
                 return;
             }
 
@@ -76,6 +89,22 @@ namespace _3var.ViewModels
 
             NdflAmountText = $"НДФЛ: {tax:N2}";
             NetText = $"На руки: {net:N2}";
+            NetAmount = net;
+        }
+
+        private void Reset()
+        {
+            GrossText = "100000";
+            NdflText = "13";
+            NdflAmountText = "НДФЛ: 0,00";
+            NetText = "На руки: 0,00";
+            ErrorText = "";
+            NetAmount = 0m;
+        }
+
+        private void Copy()
+        {
+            Clipboard.SetText(NetAmount.ToString());
         }
     }
 }

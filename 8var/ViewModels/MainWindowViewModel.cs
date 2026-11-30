@@ -1,52 +1,51 @@
-﻿using _8var.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using _8var.Comands;
+using _8var.Models;
+using System.Windows;
 
 namespace _8var.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
     {
+        private const string DefaultConstText = "60000";
+        private const string DefaultSavingText = "2500";
+
         private const string CostErrorMessage = "Стоимость > 0";
         private const string SavingErrorMessage = "Экономия > 0";
 
         private readonly PaybackCalculator _calculator = new();
-        private string _costText = "600000";
-        private string _savingText = "2500";
+
+        private string _costText = DefaultConstText;
+        private string _savingText = DefaultSavingText;
         private string _errorText = "";
         private double _months;
 
         public MainWindowViewModel()
         {
-            Recalculate();
+            CalculateCommand = new RelayCommand(Calculate);
+            ResetCommand = new RelayCommand(Reset);
+            CopyCommand = new RelayCommand(Copy, () => Months > 0);
         }
+
+        public RelayCommand CalculateCommand { get; }
+        public RelayCommand ResetCommand { get; }
+        public RelayCommand CopyCommand { get; }
 
         public string CostText
         {
             get => _costText;
-            set
-            {
-                if (SetProperty(ref _costText, value))
-                    Recalculate();
-            }
+            set => SetProperty(ref _costText, value);
         }
 
         public string SavingText
         {
             get => _savingText;
-            set
-            {
-                if (SetProperty(ref _savingText, value))
-                    Recalculate();
-            }
+            set => SetProperty(ref _savingText, value);
         }
 
         public string ErrorText
         {
             get => _errorText;
-            set => SetProperty(ref _errorText, value);
+            private set => SetProperty(ref _errorText, value);
         }
 
         public double Months
@@ -58,6 +57,7 @@ namespace _8var.ViewModels
                 {
                     OnPropertyChanged(nameof(MonthsText));
                     OnPropertyChanged(nameof(YearsText));
+                    CopyCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -65,7 +65,7 @@ namespace _8var.ViewModels
         public string MonthsText => $"Окупится за: {Months:N0} мес.";
         public string YearsText => $"Примерно {_calculator.MonthToYears(Months):N1} лет";
 
-        private void Recalculate()
+        private void Calculate()
         {
             ErrorText = "";
 
@@ -81,6 +81,19 @@ namespace _8var.ViewModels
             }
 
             Months = _calculator.CalculateMonths(cost, saving);
+        }
+
+        private void Reset()
+        {
+            CostText = DefaultConstText;
+            SavingText = DefaultSavingText;
+            ErrorText = "";
+            Months = 0;
+        }
+
+        private void Copy()
+        {
+            Clipboard.SetText($"{MonthsText}{Environment.NewLine}{YearsText}");
         }
     }
 }

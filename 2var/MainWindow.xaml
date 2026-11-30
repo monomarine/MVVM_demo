@@ -6,17 +6,21 @@
         xmlns:local="clr-namespace:_2var"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
+    <Window.DataContext>
+        <vm:LoanViewModel xmlns:vm="clr-namespace:_2var.ViewModels" />
+    </Window.DataContext>
     <StackPanel Margin="20">
         <TextBlock Text="Сумма кредита:" />
-        <TextBox Name="PrincipalTextBox" Text="3000000" Margin="0,4,0,12" />
+        <TextBox Text="{Binding PrincipalText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Годовая ставка (%):" />
-        <TextBox Name="RateTextBox" Text="12" Margin="0,4,0,12"/>
+        <TextBox Text="{Binding RateText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
         <TextBlock Text="Срок (мес.):" />
-        <TextBox Name="MonthsTextBox" Text="60" Margin="0,4,0,12"/>
-        <TextBlock Name="MonthlyTextBlock" Text="Платёж/мес: 0,00" />
-        <TextBlock Name="OverpayTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Переплата: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding MonthsText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+        <TextBlock Text="{Binding MonthlyPaymentText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding OverpaymentText}" />
+        <TextBlock Foreground="Red"
+                   HorizontalAlignment="Center" Margin="5"
+                   Text="{Binding ErrorMessage}" />
     </StackPanel>
 </Window>

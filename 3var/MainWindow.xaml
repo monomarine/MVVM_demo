@@ -4,17 +4,27 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_3var"
+        xmlns:vm="clr-namespace:_3var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
+    <Window.DataContext>
+        <vm:MainWindowViewModel/>
+    </Window.DataContext>
     <StackPanel Margin="20">
         <TextBlock Text="Оклад (gross):" />
-        <TextBox Name="GrossTextBox" Text="100000" Margin="0,4,0,12" />
+        <TextBox Text="{Binding GrossText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="НДФЛ (%):" />
-        <TextBox Name="NdflTextBox" Text="13" Margin="0,4,0,12" />
-        <TextBlock Name="NdflAmountTextBlock" Text="НДФЛ: 0,00" />
-        <TextBlock Name="NetTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="На руки: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding NdflText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBlock Text="{Binding NdflAmountText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding NetText}" />
+        <TextBlock Foreground="Red"
+                   HorizontalAlignment="Center" Margin="5"
+                   Text="{Binding ErrorText}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="110" Margin="3" />
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="110" Margin="3" />
+            <Button Command="{Binding CopyCommand}" Content="Скопировать" Width="110" Margin="3" />
+        </StackPanel>
     </StackPanel>
 </Window>

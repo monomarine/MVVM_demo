@@ -14,17 +14,23 @@
 
     <StackPanel Margin="20">
         <TextBlock Text="Аренда в месяц (₽):" />
-        <TextBox Text="{Binding MonthlyText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBox Text="{Binding MonthlyText}" Margin="0,4,0,12" />
 
         <TextBlock Text="Количество месяцев:" />
-        <TextBox Text="{Binding MonthsText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBox Text="{Binding MonthsText}" Margin="0,4,0,12" />
 
         <TextBlock Text="Коммуналка в месяц (₽):" />
-        <TextBox Text="{Binding UtilityText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBox Text="{Binding UtilityText}" Margin="0,4,0,12" />
 
         <TextBlock Text="{Binding RentResultText}" Margin="0,4,0,12" FontWeight="SemiBold" FontSize="16" />
         <TextBlock Text="{Binding TotalResultText}" FontWeight="SemiBold" FontSize="16" />
 
         <TextBlock Text="{Binding ErrorText}" Foreground="Red" HorizontalAlignment="Center" Margin="5" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,20,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="110" Margin="0,0,5,0"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="110" Margin="0,0,5,0"/>
+            <Button Command="{Binding CopyCommand}" Content="Копировать" Width="110"/>
+        </StackPanel>
     </StackPanel>
 </Window>

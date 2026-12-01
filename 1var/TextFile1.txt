@@ -1,0 +1,63 @@
+﻿Омельницкая, 3пк2
+
+смешение парсинга UI и бизнес-логики;
+
+В одном методе «private void Calculate()» в «MainWindow» и просмотр ввода пользователя, и 
+проверки, и расчеты, и обращения к текстовым блокам, и парсинг. 
+Строка 37(40, 43) 
+if (!decimal.TryParse(AmountTextBox.Text, out var amount) || amount < 0)
+if (!decimal.TryParse(RateTextBox.Text, out var rate) || rate <= 0)
+if (!decimal.TryParse(FeeTextBox.Text, out var fee) || fee < 0)
+строки 46 и 47
+var gross = amount * rate;
+var feeAmount = gross * fee / 100m;
+
+магические числа;
+
+строка 47
+var feeAmount = gross * fee / 100m;
+в class MainWindow непонятное число 100, без константы. И в разметке есть уже заполненные значения
+строка 12, 14, 16
+<TextBox Name="AmountTextBox" Text="100" Margin="0,4,0,12"/>
+
+дублирование кода;
+
+однотипные проверки
+строка 37, 40, 43
+if (!decimal.TryParse())
+подписка
+строки 23-25
+AmountTextBox.TextChanged += OnInputChanged;
+RateTextBox.TextChanged += OnInputChanged;
+FeeTextBox.TextChanged += OnInputChanged;
+
+невозможность тестирования без окна;
+
+строка 33
+private void Calculate()
+метод приватный и обращается непосредственно к текстовым полям по названию. 
+В методе извлекается текст из полей. Для проверки необходимо запустить и окно
+прямые обращения к контролам по x:Name
+Строки 22–24: AmountTextBox, RateTextBox, FeeTextBox.
+Строки 34–44: ErrorTextBlock, FeeAmountTextBlock, TotalTextBlock.
+
+
+
+Было:
+Было: вся логика в MainWindow.xaml.cs — TextChanged читал TextBox по x:Name, 
+парсил вручную, считал и писал в TextBlock. Тестировать без запуска окна было нельзя
+
+Стало: 
+все через {Binding}, расчет по кнопке через CalculateCommand, сброс через ResetCommand, копирование через CopyCommand
+
+Реализация
+
+Models/CurrencyCalculator.cs - формулы.
+ViewModels/BaseViewModel.cs — INotifyPropertyChanged, SetProperty<T>(ref T oldValue, T newValue)
+Commands/RelayCommand.cs — RelayCommand и RelayCommand<T> с RaiseCanExecuteChanged()
+ViewModels/MainWindowViewModel.cs - свойства с SetProperty, три команды, Validate, Reset, Copy
+MainWindow.xaml —три кнопки с Command
+MainWindow.xaml.cs — удален.
+
+Вывод: логика расчета вынесена в Models, состояние, валидация - в ViewModels.
+Расчет по кнопке вместо TextChanged

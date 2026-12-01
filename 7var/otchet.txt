@@ -1,0 +1,24 @@
+ОТЧЁТ
+пз11
+Исходный MainWindow.xaml.cs содержал смешение UI и бизнес-логики
+(парсинг текста, валидация и расчет в одном методе), магические
+числа (строки ошибок и формат "N2" были захардкожены), дублирование
+кода, а также прямые обращения к контролам по x:Name. Из-за этого код был непригоден для тестирования без создания окна.
+
+Было сделано:Папка Models/: RentCalculator.cs — чистая доменная логика расчета (формулы, константы, обработка ошибок). Без System.Windows.*;
+Папка ViewModels/: ViewModelBase.cs — INotifyPropertyChanged, OnPropertyChanged, SetProperty<T> с [CallerMemberName] и EqualityComparer<T>.Default;
+    RentViewModel.cs — свойства MonthlyRentText/MonthsText/UtilityText, а также вычисляемые свойства RentDisplay/TotalDisplay/ErrorText;
+MainWindow.xaml: удалены Name у контролов, задан DataContext, все поля привязаны через {Binding}, для живого пересчета использован UpdateSourceTrigger=PropertyChangead;
+MainWindow.xaml.cs удален полностью.
+
+пз12
+
+Было сделано: Папка Commands/: создан RelayCommand (без параметра) и RelayCommand<T> (с параметром и защитой от null для значимых типов);
+В RentViewModel добавлены свойства CalculateCommand, ResetCommand, CopyCommand;
+Бизнес-логика вынесена в приватные методы Calculate(), Reset(), Copy();
+Расчет теперь выполняется только по кнопке «Рассчитать» (автоматический пересчет при вводе убран);
+Кнопка «Скопировать» неактивна, пока итоговая сумма равна 0. 
+  При изменении значения Total в сеттере вызывается CopyCommand.RaiseCanExecuteChanged(), что заставляет WPF 
+  перепроверить CanExecute и обновить состояние кнопки;
+В MainWindow.xaml добавлены 3 кнопки («Рассчитать», «Сбросить», «Скопировать»), привязанные через {Binding ...Command};
+Для копирования в буфер обмена в методе Copy() используется Clipboard.SetText(Total.ToString(CultureInfo.CurrentCulture)).

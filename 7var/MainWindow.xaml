@@ -4,19 +4,36 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_7var"
+        xmlns:vm="clr-namespace:_7var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.DataContext>
+        <vm:MainWindowViewModel/>
+    </Window.DataContext>
+    
     <StackPanel Margin="20">
         <TextBlock Text="Аренда в месяц (₽):" />
-        <TextBox Name="MonthlyTextBox" Text="40000" Margin="0,4,0,12" />
+        <TextBox Text="{Binding MonthlyRent, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        
         <TextBlock Text="Количество месяцев:" />
-        <TextBox Name="MonthsTextBox" Text="12" Margin="0,4,0,12" />
+        <TextBox Text="{Binding Months, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        
         <TextBlock Text="Коммуналка в месяц (₽):" />
-        <TextBox Name="UtilTextBox" Text="5000" Margin="0,4,0,12" />
-        <TextBlock Name="RentTextBlock" Text="Аренда: 0,00" />
-        <TextBlock Name="TotalTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Итого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
+        <TextBox Text="{Binding MonthlyUtil, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать"
+            Width="110" Margin="3"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить"
+            Width="110" Margin="3"/>
+            <Button Command="{Binding CopyCommand}" Content="Скопировать"
+            Width="110" Margin="3"/>
+        </StackPanel>
+        
+        <TextBlock Text="{Binding RentText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding TotalText}" />
+        <TextBlock Foreground="Red" Text="{Binding Error}"
                    HorizontalAlignment="Center" Margin="5" />
     </StackPanel>
 </Window>

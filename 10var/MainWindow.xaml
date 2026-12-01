@@ -4,17 +4,29 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_10var"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="400">
+        xmlns:vm="clr-namespace:_10var.ViewModels"
+    Title="MainWindow" Height="300" Width="400">
+
+    <Window.DataContext>
+        <vm:MainWindowViewModel/>
+    </Window.DataContext>
+
     <StackPanel Margin="20">
         <TextBlock Text="Размер файла (МБ):" />
-        <TextBox Name="SizeTextBox" Text="500" Margin="0,4,0,12" />
+        <TextBox Margin="0,4,0,12" Text="{Binding Size}" />
+
         <TextBlock Text="Скорость (Мбит/с):" />
-        <TextBox Name="SpeedTextBox" Text="100" Margin="0,4,0,12" />
-        <TextBlock Name="SecondsTextBlock" Text="Время: 0,00 с" />
-        <TextBlock Name="FormattedTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Время: 0 мин 0 с" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding Speed}" Margin="0,4,0,12" />
+
+        <TextBlock Text="{Binding SecondsText}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16" Text="{Binding FormattedTimeText}" />
+
+        <TextBlock Foreground="Red" HorizontalAlignment="Center" Margin="5" Text="{Binding ErrorText}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="90" Margin="3" Padding="5"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="90" Margin="3" Padding="5"/>
+            <Button Command="{Binding CopyCommand}" Content="Копировать" Width="90" Margin="3" Padding="5"/>
+        </StackPanel>
     </StackPanel>
 </Window>

@@ -1,0 +1,38 @@
+﻿ПЗ 11 Вариант 5
+
+1. Нарушения в исходном MainWindow.xaml.cs
+- смешение парсинга ввода, валидации, расчёта и формирования строк вывода в методе Calculate()
+- прямые обращения по имени к BillTextBox, TipTextBox, PeopleTextBox, TipAmountTextBlock, PerPersonTextBlock, ErrorTextBlock и подписка на TextChanged
+- магические числа (0, 100m) и строки ошибок («Счёт >= 0», «Чаевые >= 0», «Человек > 0») в логике
+- дублирование проверки ввода для счёта, чаевых и числа человек
+- логика закрыта в private-методе окна, нельзя протестировать без UI
+
+2. Изменения в проекте
+Добавила:
+- Models/TipCalculator.cs (расчёт и валидация без System.Windows.*)
+- ViewModels/ViewModelBase.cs (INotifyPropertyChanged, OnPropertyChanged, SetProperty)
+- ViewModels/MainWindowViewModel.cs (свойства ввода, вывод результата и ошибки, пересчёт при изменении свойств)
+
+Убрала:
+- MainWindow.xaml.cs
+- Атрибуты Name у контролов в XAML и прямые обращения к ним из кода
+
+Изменения:
+- MainWindow.xaml: подключён DataContext к MainWindowViewModel, добавлены привязки {Binding ...} и UpdateSourceTrigger=PropertyChanged для полей ввода.
+
+3. Сверка было / стало
+- Старт (1500, 10, 2): было Чаевые: 150,00; С каждого: 825,00 | стало: Чаевые 150,00; С каждого 825,00
+- Живой ввод (например, 1890, 19, 9): было пересчёт при вводе | стало: пересчёт при вводе (Чаевые 359,10; С каждого 249,90)
+- Ошибки ввода (отрицательные значения, 0 человек, текст): было «Счёт >= 0», «Чаевые >= 0», «Человек > 0» | стало: те же сообщения об ошибках
+
+ПЗ 12
+
+1. Изменения
+- Добавила: Commands/RelayCommand.cs, Commands/RelayCommandGeneric.cs, кнопки «Рассчитать», «Сбросить», «Скопировать» в MainWindow.xaml
+- Изменила: MainWindowViewModel.cs  убран автопересчёт при вводе, добавлен CalculateCommand, ResetCommand и CopyCommand с RaiseCanExecuteChanged()
+
+2. Команды и проверка
+- CalculateCommand: считает по кнопке и обновляет доступность копирования
+- ResetCommand: возвращает 1500, 10, 2 и сбрасывает результат
+- CopyCommand: копирует результат в буфер обмена; CanExecute отключает кнопку, когда результат равен 0
+- Проверка: кнопки работают, расчёт идёт по нажатию «Рассчитать», при 0 «Скопировать» неактивна

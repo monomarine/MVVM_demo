@@ -3,20 +3,30 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_5var"
+        xmlns:vm="clr-namespace:_5var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
-     <StackPanel Margin="20">
+    <Window.DataContext>
+        <vm:MainWindowViewModel />
+    </Window.DataContext>
+
+    <StackPanel Margin="20">
         <TextBlock Text="Сумма счёта:" />
-        <TextBox Name="BillTextBox" Text="1500" Margin="0,4,0,12" />
+        <TextBox Text="{Binding BillText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Чаевые (%):" />
-        <TextBox Name="TipTextBox" Text="10" Margin="0,4,0,12" />
+        <TextBox Text="{Binding TipText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Человек за столом:" />
-        <TextBox Name="PeopleTextBox" Text="2" Margin="0,4,0,12" />
-        <TextBlock Name="TipAmountTextBlock" Text="Чаевые: 0,00" />
-        <TextBlock Name="PerPersonTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="С каждого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding PeopleText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBlock Text="{Binding TipAmountDisplay}" />
+        <TextBlock FontWeight="SemiBold" FontSize="16"
+                   Text="{Binding PerPersonDisplay}" />
+        <WrapPanel HorizontalAlignment="Center" Margin="0,12,0,4">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="105" Margin="3" />
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="105" Margin="3" />
+            <Button Command="{Binding CopyCommand}" Content="Скопировать" Width="105" Margin="3" />
+        </WrapPanel>
+        <TextBlock Foreground="Red"
+                   HorizontalAlignment="Center" Margin="5"
+                   Text="{Binding ErrorMessage}" />
     </StackPanel>
 </Window>

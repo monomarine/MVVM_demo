@@ -1,0 +1,29 @@
+﻿ОТЧЁТ
+
+ПЗ 11
+
+Исходный MainWindow.xaml.cs содержал смешение UI и бизнес-логики (парсинг текста, валидация и расчет окупаемости в одном методе), 
+магические числа (число 12 для перевода месяцев в годы, а также форматы "N0" и "N1" были захардкожены), дублирование кода (ручная подписка на TextChanged), 
+а также прямые обращения к контролам по x:Name (CostTextBox, SaveTextBox, MonthsTextBlock). Из-за этого код был непригоден для тестирования без создания окна.
+
+Было сделано:
+Папка Models/: PaybackCalculator.cs — чистая доменная логика расчета (формула окупаемости, константа месяцев в году). Без System.Windows.*.
+Папка ViewModels/: ViewModelBase.cs — INotifyPropertyChanged, OnPropertyChanged, SetProperty<T> с [CallerMemberName];
+
+MainViewModel.cs — свойства CostText/SaveText, а также вычисляемые свойства MonthsText/YearsText/ErrorText.
+MainWindow.xaml: удалены Name у контролов, задан DataContext, все поля привязаны через {Binding}, для живого пересчета использован UpdateSourceTrigger=PropertyChanged.
+MainWindow.xaml.cs удален полностью.
+
+ПЗ 12
+
+Было сделано:
+Папка Commands/: создан RelayCommand (без параметра) и RelayCommand<T> (с параметром и защитой от null для значимых типов);
+В MainViewModel добавлены свойства CalculateCommand, ResetCommand, CopyCommand;
+Бизнес-логика вынесена в приватные методы Calculate(), Reset(), Copy();
+Расчет теперь выполняется только по кнопке «Рассчитать» (автоматический пересчет при вводе убран);
+Кнопка «Скопировать» неактивна, пока результат не рассчитан (равен "Окупится за: 0 мес."). 
+При изменении значения MonthsText в сеттере вызывается CopyCommand.RaiseCanExecuteChanged(), что заставляет WPF перепроверить CanExecute и обновить состояние кнопки;
+В MainWindow.xaml добавлены 3 кнопки («Рассчитать», «Сбросить», «Копировать»), привязанные через {Binding ...Command};
+Для копирования в буфер обмена в методе Copy() используется Clipboard.SetText(MonthsText).
+
+

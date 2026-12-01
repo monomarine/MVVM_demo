@@ -5,16 +5,42 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_8var"
         mc:Ignorable="d"
+        xmlns:vm="clr-namespace:_8var.ViewModels"
         Title="MainWindow" Height="300" Width="400">
+    <Window.DataContext>
+    <vm:MainViewModel/>
+</Window.DataContext>
     <StackPanel Margin="20">
         <TextBlock Text="Стоимость покупки (₽):" />
-        <TextBox Name="CostTextBox" Text="60000" Margin="0,4,0,12" />
+        <TextBox Text="{Binding CostText, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,4,0,12" />
         <TextBlock Text="Экономия в месяц (₽):" />
-        <TextBox Name="SaveTextBox" Text="2500" Margin="0,4,0,12" />
-        <TextBlock Name="MonthsTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Окупится за: 0 мес." />
-        <TextBlock Name="YearsTextBlock" Text="Это ≈ 0 лет" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding SaveText, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,4,0,12" />
+        <TextBlock Text="{Binding MonthsText}"
+                   FontWeight="SemiBold"
+                   FontSize="16" />
+        <TextBlock Text="{Binding YearsText}" />
+        <TextBlock Text="{Binding ErrorText}"
+                   Foreground="Red"
+                   HorizontalAlignment="Center"
+                   Margin="5" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Command="{Binding CalculateCommand}"
+            Content="Рассчитать"
+            Width="110"
+            Margin="3"/>
+            <Button Command="{Binding ResetCommand}"
+            Content="Сбросить"
+            Width="110"
+            Margin="3"/>
+            <Button Command="{Binding CopyCommand}"
+            Content="Копировать"
+            Width="110"
+            Margin="3"/>
+        </StackPanel>
+
     </StackPanel>
+    
 </Window>
+

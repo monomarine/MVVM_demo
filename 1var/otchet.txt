@@ -1,0 +1,22 @@
+﻿ПЗ 11
+Исходный MainWindow.xaml.cs содержал смешение UI и логики,
+магические числа, дублирование, прямые обращения к контролам
+по x:Name и был непригоден для тестирования без окна
+
+Было сделано:
+- Папка Models/: CurrencyConverter.cs — чистая логика расчета
+  (формулы, константы, проверки);
+- Папка ViewModels/:
+  * ViewModelBase.cs — INotifyPropertyChanged, OnPropertyChanged, SetProperty<T> с [CallerMemberName];
+  * CurrencyConverterViewModel.cs — свойства AmountText/RateText/FeeText, вычисляемые FeeAmountText/TotalText/ErrorText;
+- MainWindow.xaml: удалены Name у контролов, задан DataContext, все поля привязаны через {Binding}, для живого пересчета использован UpdateSourceTrigger=PropertyChanged;
+- MainWindow.xaml.cs удален полностью.
+
+ПЗ 12 — КОМАНДЫ (ICommand)
+Было сделано:
+- Папка Commands/: RelayCommand (без параметра) и RelayCommand<T> (с параметром и защитой от null для значимых типов);
+- В CurrencyConverterViewModel добавлены CalculateCommand, ResetCommand, CopyCommand;
+- Логика вынесена в приватные методы Calculate(), Reset(), Copy();
+- Расчет теперь выполняется только по кнопке «Рассчитать»
+- Кнопка «Скопировать» неактивна, пока итоговая сумма равна 0, при изменении Total вызывается CopyCommand.RaiseCanExecuteChanged();
+- В MainWindow.xaml добавлены 3 кнопки, привязанные через {Binding ...Command};  

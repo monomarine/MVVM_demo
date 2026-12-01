@@ -3,21 +3,36 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_1var"
+        xmlns:vm="clr-namespace:_1var.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="500">
+        Title="MainWindow" Height="400" Width="500">
+
+    <Window.DataContext>
+        <vm:CurrencyConverterViewModel />
+    </Window.DataContext>
 
     <StackPanel Margin="20">
         <TextBlock Text="Сумма (USD):" />
-        <TextBox Name="AmountTextBox" Text="100" Margin="0,4,0,12"/>
+        <TextBox Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,4,0,12"/>
+
         <TextBlock Text="Курс (₽ за 1 USD):" />
-        <TextBox Name="RateTextBox" Text="90" Margin="0,4,0,12"/>
+        <TextBox Text="{Binding RateText, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,4,0,12"/>
+
         <TextBlock Text="Комиссия (%):" />
-        <TextBox Name="FeeTextBox" Text="2" Margin="0,4,0,12"/>
-        <TextBlock Name="FeeAmountTextBlock" Text="Комиссия: 0,00 ₽" />
-        <TextBlock Name="TotalTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Итого: 0,00 ₽" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
+        <TextBox Text="{Binding FeeText, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,4,0,12"/>
+
+        <TextBlock Text="{Binding FeeAmountText}" />
+        <TextBlock Text="{Binding TotalText}" FontWeight="SemiBold" FontSize="16" />
+        <TextBlock Text="{Binding ErrorText}" Foreground="Red"
                    HorizontalAlignment="Center" Margin="5" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="110" Margin="3"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="110" Margin="3"/>
+            <Button Command="{Binding CopyCommand}" Content="Скопировать" Width="110" Margin="3"/>
+        </StackPanel>
     </StackPanel>
 </Window>

@@ -20,6 +20,11 @@
         <TextBlock Text="{Binding TipAmountDisplay}" />
         <TextBlock FontWeight="SemiBold" FontSize="16"
                    Text="{Binding PerPersonDisplay}" />
+        <WrapPanel HorizontalAlignment="Center" Margin="0,12,0,4">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="105" Margin="3" />
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="105" Margin="3" />
+            <Button Command="{Binding CopyCommand}" Content="Скопировать" Width="105" Margin="3" />
+        </WrapPanel>
         <TextBlock Foreground="Red"
                    HorizontalAlignment="Center" Margin="5"
                    Text="{Binding ErrorMessage}" />

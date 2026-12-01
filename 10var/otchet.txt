@@ -1,0 +1,25 @@
+﻿Отчет 
+Вариант 10
+Практика 11
+Исходный MainWindow.xaml.cs содержал смешение UI и логики,
+магические числа, дублирование, прямые обращения к контролам
+по x:Name и был непригоден для тестирования без окна
+
+Было сделано:
+- Папка Models/: FileTimeCalculator.cs — чистая логика расчета
+- Папка ViewModels/:
+1.ViewModelBase.cs — INotifyPropertyChanged, OnPropertyChanged, SetProperty<T> с [CallerMemberName]
+2.MainViewModel.cs — свойства SizeText/SpeedText, вычисляемые SecondsText/FormattedText/ErrorText
+- MainWindow.xaml: удалены Name у контролов, задан DataContext, все поля привязаны через {Binding}, 
+для живого пересчета использован UpdateSourceTrigger=PropertyChanged
+- MainWindow.xaml.cs удален полностью
+
+ПЗ 12 — команды (ICommand)
+Было сделано:
+- Папка Commands/: RelayCommand (без параметра) и RelayCommand<T> (с параметром и защитой от null для значимых типов)
+- В MainViewModel добавлены CalculateCommand, ResetCommand, CopyCommand
+- Логика вынесена в приватные методы Calculate(), Reset(), Copy()
+- Расчет теперь выполняется только по кнопке «Рассчитать»
+- Кнопка «Скопировать» неактивна, пока результат времени равен 0, при изменении SecondsText вызывается 
+CopyCommand.RaiseCanExecuteChanged()
+- В MainWindow.xaml добавлены 3 кнопки, привязанные через {Binding Command}

@@ -3,20 +3,39 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:_9var.ViewModels"
         xmlns:local="clr-namespace:_9var"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
+    <Window.DataContext>
+        <vm:MainWindowViewModel />
+    </Window.DataContext>
+    
     <StackPanel Margin="20">
         <TextBlock Text="Расстояние (км):" />
-        <TextBox Name="DistanceTextBox" Text="10" Margin="0,4,0,12" />
+        <TextBox Text="{Binding DistanceText}" Margin="0,4,0,12" />
+        
         <TextBlock Text="Подача (₽):" />
-        <TextBox Name="BaseTextBox" Text="100" Margin="0,4,0,12" />
+        <TextBox Text="{Binding BaseText}" Margin="0,4,0,12" />
+        
         <TextBlock Text="Цена за км (₽):" />
-        <TextBox Name="PerKmTextBox" Text="30" Margin="0,4,0,12" />
-        <TextBlock Name="RideTextBlock" Text="Поездка: 0,00" />
-        <TextBlock Name="TotalTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Итого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
+        <TextBox Text="{Binding PerKmText}" Margin="0,4,0,12" />
+        
+        <TextBlock Text="{Binding RideText}" />
+        <TextBlock Text="{Binding TotalText}" FontWeight="SemiBold" FontSize="16" />
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,5">
+            <Button Content="Рассчитать" Width="110" Margin="3"
+            Command="{Binding CalculateCommand}" />
+            
+            <Button Content="Сбросить" Width="110" Margin="3"
+            Command="{Binding ResetCommand}" />
+            
+            <Button Content="Скопировать" Width="110" Margin="3"
+            Command="{Binding CopyCommand}" />
+        </StackPanel>
+        
+        <TextBlock Text="{Binding Error}" Foreground="Red"
                    HorizontalAlignment="Center" Margin="5" />
     </StackPanel>
 </Window>

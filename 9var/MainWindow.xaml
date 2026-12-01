@@ -3,20 +3,32 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_9var"
+        xmlns:vm="clr-namespace:_9var.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="400">
+        Title="MainWindow" Height="350" Width="400">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
     <StackPanel Margin="20">
         <TextBlock Text="Расстояние (км):" />
-        <TextBox Name="DistanceTextBox" Text="10" Margin="0,4,0,12" />
-        <TextBlock Text="Подача (₽):" />
-        <TextBox Name="BaseTextBox" Text="100" Margin="0,4,0,12" />
-        <TextBlock Text="Цена за км (₽):" />
-        <TextBox Name="PerKmTextBox" Text="30" Margin="0,4,0,12" />
-        <TextBlock Name="RideTextBlock" Text="Поездка: 0,00" />
-        <TextBlock Name="TotalTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Итого: 0,00" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
-                   HorizontalAlignment="Center" Margin="5" />
+        <TextBox Text="{Binding DistanceText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+
+        <TextBlock Text="Подача (Р):" />
+        <TextBox Text="{Binding BaseText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+
+        <TextBlock Text="Цена за КМ (Р):" />
+        <TextBox Text="{Binding PerKmText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        
+        <TextBlock Text="{Binding TotalText}" FontWeight="SemiBold" FontSize="16" Margin="0,10,0,0"/>
+
+        <TextBlock Text="{Binding ErrorText}" Foreground="Red" HorizontalAlignment="Center" Margin="5" />
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="100" Margin="3" Padding="5"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить" Width="100" Margin="3" Padding="5"/>
+            <Button Command="{Binding CopyCommand}" Content="Копировать" Width="100" Margin="3" Padding="5"/>
+        </StackPanel>
     </StackPanel>
 </Window>

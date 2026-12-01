@@ -1,20 +1,26 @@
-﻿<Window x:Class="_8var.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:_8var"
+        xmlns:vm="clr-namespace:_8var.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="300" Width="400">
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
     <StackPanel Margin="20">
         <TextBlock Text="Стоимость покупки (₽):" />
-        <TextBox Name="CostTextBox" Text="60000" Margin="0,4,0,12" />
+        <TextBox Text="{Binding CostText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
         <TextBlock Text="Экономия в месяц (₽):" />
-        <TextBox Name="SaveTextBox" Text="2500" Margin="0,4,0,12" />
-        <TextBlock Name="MonthsTextBlock" FontWeight="SemiBold" FontSize="16"
-                   Text="Окупится за: 0 мес." />
-        <TextBlock Name="YearsTextBlock" Text="Это ≈ 0 лет" />
-        <TextBlock Name="ErrorTextBlock" Foreground="Red"
+        <TextBox Text="{Binding SaveText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" />
+        <TextBlock Text="{Binding MonthsText}" FontWeight="SemiBold" FontSize="16" />
+        <TextBlock Text="{Binding YearsText}" />
+        <TextBlock Text="{Binding ErrorText}" Foreground="Red"
                    HorizontalAlignment="Center" Margin="5" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="110" Margin="3"/>
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать" Width="110" Margin="3"/>
+            <Button Command="{Binding CopyCommand}" Content="Скопировать" Width="110" Margin="3"/>
+        </StackPanel>
     </StackPanel>
 </Window>

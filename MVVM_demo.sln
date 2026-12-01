@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.10.12224.181
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVVM_demo", "MVVM_demo\MVVM_demo.csproj", "{A88F6677-01BF-449B-B985-8DF6781AB6C7}"
 EndProject
@@ -24,6 +24,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "09var", "9var\09var.csproj", "{4DF240AE-5D4E-4EE8-9E40-01FF55494D7C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "10var", "10var\10var.csproj", "{358CEAD5-DA9A-4554-AFAF-6557F7028422}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{023DCE8E-7ED8-496A-9435-B8CB04BD7238}"
+	ProjectSection(SolutionItems) = preProject
+		otchet.txt = otchet.txt
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

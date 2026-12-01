@@ -1,0 +1,18 @@
+ПЗ 11: Рефакторинг к MVVM
+
+Что сделано:
+
+Модель: Создан класс CreditCalculator (папка Models) с чистой бизнес-логикой расчета кредита без зависимостей от System.Windows.
+ViewModel: Создан базовый класс BaseViewModels с реализацией INotifyPropertyChanged (метод SetProperty). Создан MainViewModels, содержащий свойства для привязки и логику валидации.
+View: В MainWindow.xaml удалены имена контролов (Name), настроен DataContext и добавлены привязки (Binding). Для живого пересчета при вводе использован UpdateSourceTrigger=PropertyChanged.
+Code-behind: Файл MainWindow.xaml.cs удален
+
+ПЗ 12: Команды
+
+Что сделано:
+
+В папке Commands реализован класс RelayCommand (интерфейс ICommand) с поддержкой CanExecute и RaiseCanExecuteChanged.
+В MainViewModels добавлены свойства команд: CalculateCommand, ResetCommand, CopyCommand, инициализируемые в конструкторе.
+Для CopyCommand реализована логика CanExecute: кнопка неактивна, пока результат не рассчитан.
+В XAML добавлены кнопки с привязкой.
+Итог: Проект полностью соответствует паттерну MVVM. Бизнес-логика изолирована, UI связан через привязки и команды, кнопка копирования корректно блокируется при отсутствии результата.
